@@ -9,6 +9,7 @@
   <link rel="icon" href="mark.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>
+if(navigator.serviceWorker)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage('warm')).catch(()=>{});
 (()=>{
  const cdn='https://cdn.jsdelivr.net/gh/kkj888/cuihu-walk@46540be/', file='walk-v2.bin', expected='ZukiQ/UiYyTF870bYbg92sB8HDMjUb9o5I5zIIDGaPs=', size=6850374;
  let progress=0, report=()=>{}, finished=false;
