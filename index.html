@@ -7,86 +7,7 @@
   <title>翠湖漫游 · 湖北职业技术学院东校区</title>
   <meta name="description" content="从玉泉路校门出发，在第一人称三维场景中走过湖北职业技术学院东校区的春夏秋冬。">
   <link rel="icon" href="mark.svg">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<script>
-if(navigator.serviceWorker)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage('warm')).catch(()=>{});
-(()=>{
- const cdn='https://cdn.jsdelivr.net/gh/kkj888/cuihu-walk@46540be/', file='walk-v2.bin', expected='ZukiQ/UiYyTF870bYbg92sB8HDMjUb9o5I5zIIDGaPs=', size=6850374;
- let progress=0, report=()=>{}, finished=false;
- const urls=[cdn+file,'chunks',cdn.replace('cdn.jsdelivr','gcore.jsdelivr')+file];
- const chunkHashes=["OWVYQxjKr9+FUyFjDd/HReVzU/6/UgHgSVpTluRBnBk=","HUOEjw5vPHlVeL3yqu4oI+eOtpA/Dfp5+RMCw7JM2oQ=","YOdqMi6u1Jl2r1kvtxlVd0FHCu5xzXNiURd2L+0Ma5Q=","rxjk2rmzLSnva7BVBAXLxEdJ5aYAZU0Ni/dIBx6JSjY=","n3XBTCKK1ENcb6xV7ThdKrKlpXtAslrG4G0MNfN4N9I=","9dSRjlgTL8DvGiyyDJ8KNRGBZB6x2ZME3rKLWRGe4Ac=","FaqgG6MiRIUguGYMGPrfXO+dmjJ1Ny2MBVyeZb4yU4E=","6w3uitFfOF2maqff9DqfdAUmCreqV2GMRwURHzZC5gc=","pgEspdY/ccH+YDcrE0WC3VohlLMPRBa6hJXkwkziwwk=","xJfnjOgMrejFNzrNvg8MhDfyvRF9BLDzZGAUxdY5Dy8=","l4rZ/mTy7A1QBsa3YM9UIH0xLsnLpld3ki39MC6Z4b4=","GZu8cV+68ngeFQiXbRORL8yNh6TBp107UFElwShT7dg=","lz92GIRrj60qZnKW4FwQLdb7KPL9SnWCmyMbrsyTjvg=","8iQ1PZmGJW4iMsmmIb1/UxDjewE1z7aDSeeTHZFh4x0=","Q3sb7NOvwSlxaoD9CPpfB5vXk4KpGMe5RWlXn2fyEAI=","FLG4fwNmlLSL2QTsQmWsQgnKGqqj+lIkr6ddL1HkpwI=","91DHeebtfk8hbfYJpQh0su9kdSjAIVp7vcqn+j8Q/us=","Wa90lgOs7AuUhQknO9qOy6fSYQMTcipEYUvnydpbJvU="];
- async function pieces(ctrl){
-  const result=new Uint8Array(size), root='scene-v2/';
-  let next=0,total=0,store;
-  try{store=await caches.open('cuihu-parts-v2')}catch{}
-  async function worker(){
-   while(next<chunkHashes.length&&!ctrl.signal.aborted){
-    const id=next++, path=root+id+'.bin';
-    let bytes;
-    const hosts=['','https://cdn.jsdelivr.net/gh/kkj888/cuihu-walk@cc0fd6c/','https://gcore.jsdelivr.net/gh/kkj888/cuihu-walk@cc0fd6c/'];
-    for(let j=-1;j<3;j++){
-     if(ctrl.signal.aborted)throw Error('取消');
-     const ac=new AbortController(),stop=()=>ac.abort(),timer=setTimeout(stop,18000);
-     ctrl.signal.addEventListener('abort',stop);
-     try{
-      const r=j<0?await store?.match(path):await fetch(hosts[(id+j)%3]+path,{signal:ac.signal});
-      if(!r?.ok)continue;
-      const part=new Uint8Array(await r.arrayBuffer());
-      if(btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',part))))!==chunkHashes[id])continue;
-      bytes=part;
-      if(j>=0&&store)store.put(path,new Response(part)).catch(()=>{});
-      break
-     }catch{}finally{clearTimeout(timer);ctrl.signal.removeEventListener('abort',stop)}
-    }
-    if(!bytes)throw Error('下载分块失败');
-    result.set(bytes,id*393216);total+=bytes.length;
-    if(!finished&&total>progress){progress=total;report(.07+.46*progress/size)}
-   }
-  }
-  await Promise.all(Array.from({length:5},worker));
-  if(total!==size)throw Error('下载未完成');
-  return result
- }
- const controllers=urls.map(()=>new AbortController());
- async function download(url,i){
-  const ctrl=controllers[i];
-  const timeout=setTimeout(()=>ctrl.abort(),90000);
-  try{
-   if(i===1)return await pieces(ctrl);const response=await fetch(url,{signal:ctrl.signal});
-   if(!response.ok)throw Error('HTTP '+response.status);
-   const reader=response.body.getReader(),data=new Uint8Array(size);
-   let offset=0;
-   for(;;){
-    const {done,value}=await reader.read();if(done)break;
-    data.set(value,offset);offset+=value.length;
-    if(!finished&&offset>progress){progress=offset;report(.07+.46*progress/size)}
-   }
-   if(offset!==size||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',data))))!==expected)throw Error('场景文件校验失败');
-   return data
-  }finally{clearTimeout(timeout);ctrl.abort()}
- }
- async function load(){
-  let cache;
-  try{cache=await caches.open('cuihu-scenes');const hit=await cache.match(file);if(hit){const bytes=new Uint8Array(await hit.arrayBuffer());if(bytes.length===size&&btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))))===expected)return bytes}}catch{}
-  const data=await new Promise((resolve,reject)=>{
-   let next=0,failed=0;
-   function start(){
-    if(finished||next>=urls.length)return;
-    const i=next++;
-    download(urls[i],i).then(bytes=>{finished=true;resolve(bytes);controllers.forEach(c=>c.abort())},()=>{
-     if(++failed===urls.length)reject(Error('场景下载失败，请刷新重试。'));else start()
-    })
-   }
-   start();setTimeout(()=>{if(progress<750000)start()},2500);setTimeout(()=>{if(progress<size*.65)start()},6500);setTimeout(start,12000);setTimeout(start,16000)
-  });
-  if(cache)cache.put(file,new Response(data)).catch(()=>{});
-  return data
- }
- let pending=load();pending.catch(()=>{});
- window.campusPack=async cb=>{report=cb;cb(.07+.46*progress/size);try{return await pending}finally{pending=null;report=()=>{}}};
-})();
-</script>
-<style>:root{
+  <link rel="preload" href="cover-f5a5ed5f655c.webp" as="image"><style>:root{
   color-scheme:light;
   --ink:#243c40; --gold:#ffe2ab; --ivory:#fff9ea; --shade:#203034;
   --left:clamp(24px,4.65vw,100px);--base:clamp(35px,7.7vh,96px);
@@ -257,13 +178,6 @@ dialog::backdrop{background:#122b30a3;backdrop-filter:blur(11px)}
 #download{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #fffff646;color:#ffefce;text-decoration:none;font-size:15px;border-radius:32px;padding:10px 17px}
 #download:hover{background:#ffffff20}
 #download i,#download i svg{height:18px;width:18px}
-#movie-list{width:263px;display:flex;flex-direction:column;gap:11px}
-#movie-list button{gap:14px;padding:9px;border-radius:14px;align-items:center;text-align:left;justify-content:flex-start;line-height:1.55;color:#e7eee5}
-#movie-list button:hover{background:#ffffff12}
-#movie-list button[aria-current=true]{background:#ffffff18;box-shadow:0 0 0 1px #e6bc7454;color:#ffdb9f}
-#movie-list img{width:117px;aspect-ratio:16/9;border-radius:8px;display:block;object-fit:cover}
-#movie-list button strong{font-size:16px;font-weight:550;letter-spacing:.04em}
-#movie-list button small{font-size:14px;display:block;font-variant-numeric:tabular-nums;opacity:.73;margin-top:4px}
 
 @media (min-width:1650px){
   .tools{height:55px;padding:5px}
@@ -281,8 +195,6 @@ dialog::backdrop{background:#122b30a3;backdrop-filter:blur(11px)}
   #hint{bottom:180px}
   .enter-row button{min-height:52px;font-size:16px;padding:0 22px}
   .slogan{margin:18px 0 25px}
-  #movie-list{width:225px}
-  #movie-list img{width:101px}
 }
 @media (max-width:930px){
   #top{top:max(21px,env(safe-area-inset-top))}
@@ -296,11 +208,6 @@ dialog::backdrop{background:#122b30a3;backdrop-filter:blur(11px)}
   .tools button span{display:none}
   .tools button+button:before{top:11px}
   .player-area{flex-direction:column;gap:15px}
-  #movie-list{flex-direction:row;width:100%;gap:9px;overflow:auto;scrollbar-width:thin;padding:1px}
-  #movie-list button{flex:1;flex-direction:column;gap:5px;min-width:104px;padding:8px 6px}
-  #movie-list img{width:100%}
-  #movie-list button small{font-size:13px;margin:0}
-  #movie-list button strong{font-size:14px}
   #film-modal{padding:19px}
   #map-modal[open]{grid-template-columns:minmax(0,1fr) 246px}
   .map-aside{padding:21px 16px 0}
@@ -348,11 +255,6 @@ dialog::backdrop{background:#122b30a3;backdrop-filter:blur(11px)}
   #film-modal{padding:16px 14px}
   #download{padding:10px}
   #download span{display:none}
-  #movie-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  #movie-list button{flex-direction:row;gap:8px;padding:8px}
-  #movie-list img{width:43%;height:48px}
-  #movie-list button strong{font-size:13px}
-  #movie-list button small{font-size:12px}
   .credits h3{font-size:18px}
   .credits p{font-size:14px}
   .credits{padding-top:14px}
@@ -405,7 +307,6 @@ dialog::backdrop{background:#122b30a3;backdrop-filter:blur(11px)}
   .enter-row button i,.enter-row button i svg{width:21px;height:21px}
   .intro{bottom:calc(92px + env(safe-area-inset-bottom))}
   #seasons{bottom:calc(21px + env(safe-area-inset-bottom))}
-  #movie-list img{display:none}
 }
 @media(max-height:610px) and (orientation:landscape){
   :root{--left:3.6vw;--base:7vh}
@@ -438,9 +339,6 @@ dialog::backdrop{background:#122b30a3;backdrop-filter:blur(11px)}
   .pin{font-size:11px}
   #film-modal{padding:13px 18px}
   .player-area{flex-direction:row;gap:15px}
-  #movie-list{width:185px;display:flex;flex-direction:column;max-height:60vh}
-  #movie-list button{flex-direction:row;padding:5px 8px;gap:10px}
-  #movie-list img{width:87px}
   #player{max-height:54vh}
   .credits{padding-top:8px}
   .credits h3{font-size:17px}
@@ -461,12 +359,53 @@ dialog::backdrop{background:#122b30a3;backdrop-filter:blur(11px)}
 @media(max-width:635px) and (orientation:landscape){#filter{padding:0 8px;gap:3px;font-size:12px}.brand-zone{display:none}#brand .brand-name{font-size:14px}}
 
 
+#film-modal{width:min(1000px,94vw);max-height:94dvh}
+#film-modal .player-area{display:block;margin-top:12px}
+#film-modal .screen{width:100%}
+#film-modal video{max-height:calc(94dvh - 243px);border-radius:7px}
+#film-modal .credits{margin:15px 0 17px}
+#film-modal .credits h3{font-size:20px;letter-spacing:.06em;line-height:1.4}
+#film-modal .credits p{font-size:13px;word-spacing:3px}
+#chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+#chapters button{border-top:2px solid #ffffff31;display:flex;gap:9px;justify-content:flex-start;padding:11px 4px 2px;font-size:14px;color:#e1ebe7;border-radius:0}
+#chapters button small{font-size:12px;opacity:.8;font-variant-numeric:tabular-nums}
+#chapters button:hover,#chapters button[aria-current=true]{border-color:#f2cc8f;color:#ffdda4}
+@media(max-width:735px){
+  #film-modal{width:95vw}
+  #chapters{gap:5px}
+  #chapters button{flex-direction:column;font-size:12px;gap:3px;align-items:center;padding:9px 0 0}
+  #film-modal .credits p{font-size:11px;word-spacing:0}
+  #film-modal .credits h3{font-size:17px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  #film-modal{width:min(880px,97vw);max-height:97dvh;padding:8px 15px}
+  #film-modal .player-area{margin:2px 0 0;display:grid;grid-template-columns:1fr 126px;gap:16px}
+  #film-modal video{max-height:calc(96dvh - 111px)}
+  #film-modal .credits{display:flex;margin:4px 0 0;align-items:center}
+  #film-modal .credits h3{font-size:14px}
+  #film-modal .credits p{font-size:10px;margin-top:0}
+  #chapters{display:flex;flex-direction:column}
+  #chapters button{flex-direction:row;gap:7px;padding:7px 0}
+}
+
+#watch-now{display:none}
+.loading #watch-now{display:inline-flex;font-size:14px;letter-spacing:.03em;margin-left:14px;color:#ffe1a4;border-bottom:1px solid currentColor;pointer-events:auto;line-height:1.45;min-height:23px}
+.loading #load-line{height:55px;width:min(365px,85vw)}
+#load-state{font-variant-numeric:tabular-nums}
+@media(pointer:coarse){#query{font-size:16px}#joystick{touch-action:none}#world{overscroll-behavior:none}}
+@media(max-width:355px){.loading #watch-now,#load-state{font-size:12px}}
+@media(max-height:480px){.loading #load-line{height:39px}.loading #load-line>div{margin:0 0 6px}}
+:focus-visible{outline:3px solid #ffce77;outline-offset:3px}
 </style>
-<script defer src="campus-v2.js"></script>
+  <script defer src="app-f7cb94c2db9d.js"></script>
+<script type="application/json" id="chunks">{"base":"scene-5a266d58b14f0e/","size":5077351,"chunk":524288,"hashes":["467593dfee6575636f8a38918af22ce6a9b69fe04513feb5c8a54e7e36c7bb36","7275e91ef77b14bab79891d1d45dff5c55811121b2c296f7acc3123acb744899","2a42627f33551cd4c70c04a91fe398fd62ef420b1bdca333505d778dd2642062","995fa251012e8be9ce158b21a788107736687f192a8bebd1c57cf75b84e8370a","75f05230e388c5dba957ba9c46fd09f2f7a41c682b34284048faa4b229abab4e","ee18448658f89858c6f594e0daabdc0bf909b2f45c9ded58618f1d1bffd19dc1","48de0ffd74327547751654f30911330b1e4f85aefe14e6919e47e75235f01117","84edd66a7512f43f25873d0efd660b6569f4585ac729612e5008f4c878925a3e","996722efa74a3c35839b362f1b4a1bb0fff64ae94b843df3a54ecfe9991051a9","8a64b49f31a9adfd812d9ff86fd937a2a58faae73d18b5cfe0116dfa40a8c0af"]}</script>
+<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{}));</script>
+<meta name="application-name" content="翠湖漫游">
+<meta name="release" content="435f7bf032ea">
 </head>
-<body data-pack="walk-v2.bin" data-view="home" data-season="0" class="loading">
+<body data-pack="chunks" data-movie="./films/campus-1ccf715aca8e.mp4" data-cover="./films/campus-53285346e2b1.webp" data-view="home" data-season="0" class="loading">
   <div id="stage">
-    <img id="poster" src="cover.webp" fetchpriority="low" alt="">
+    <img id="poster" src="cover-f5a5ed5f655c.webp" fetchpriority="high" alt="">
     <canvas id="world" tabindex="0" aria-label="三维校园。拖动环视，使用 W A S D 步行，M 键打开地图。"></canvas>
     <div id="shade"></div>
     <div id="travel"></div>
@@ -502,7 +441,7 @@ dialog::backdrop{background:#122b30a3;backdrop-filter:blur(11px)}
       <div class="set-line" id="quality">
         <button data-quality="fast">流畅</button><button data-quality="auto" aria-pressed="true">自动</button><button data-quality="fine">精细</button>
       </div>
-      <p>画面卡顿时可选择流畅模式，降低远景细节与倒影开销。</p>
+      <p>自动模式会在移动时调节分辨率。画面卡顿时可选流畅模式。</p>
     </section>
   </header>
   <main>
@@ -514,7 +453,7 @@ dialog::backdrop{background:#122b30a3;backdrop-filter:blur(11px)}
         <button class="primary" id="enter"><i data-i="walk"></i>开始漫游</button>
         <button class="secondary glass" id="overview"><i data-i="aerial"></i>俯瞰校园</button>
       </div>
-      <div id="load-line" role="status"><div><span id="meter"></span></div><label id="load-state">正在准备校园</label></div>
+      <div id="load-line" role="status"><div><span id="meter"></span></div><label id="load-state">正在准备校园</label><button type="button" id="watch-now">先看宣传片</button></div>
     </section>
     <section id="seasons" aria-label="切换季节" class="glass">
       <button data-season="0" aria-label="春季" title="春 · 花信 (1)" aria-pressed="true"><i></i><span>春</span></button>
@@ -544,19 +483,19 @@ dialog::backdrop{background:#122b30a3;backdrop-filter:blur(11px)}
     </section>
     <section class="map-aside">
       <header><h2 id="map-title">校园地图</h2><button class="close" aria-label="关闭地图"><i data-i="x"></i></button></header>
-      <p class="introtext">选择一个地点，落地步行探索。</p>
-      <label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="搜索楼名或地点" aria-label="搜索地点" autocomplete="off"></label>
+      <p class="introtext">选择地点即刻前往，复制网址即可分享。</p>
+      <label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="搜索楼名、外卖柜、看台等" aria-label="搜索地点" autocomplete="off"></label>
       <div id="place-list"></div>
     </section>
   </dialog>
   <dialog id="film-modal" class="window" aria-labelledby="film-title">
-    <header><h2 id="film-title">漫游影片</h2><button class="close" aria-label="关闭影片"><i data-i="x"></i></button></header>
+    <header><h2 id="film-title">校园纪行</h2><button class="close" aria-label="关闭影片"><i data-i="x"></i></button></header>
     <div class="player-area">
       <div class="screen">
         <video id="player" controls playsinline preload="metadata" aria-label="播放校园影片"></video>
         <div class="credits"><div><h3 id="film-now"></h3><p id="film-mood"></p></div><a id="download" download><i data-i="download"></i><span>保存影片</span></a></div>
       </div>
-      <div id="movie-list"></div>
+      <nav id="chapters" aria-label="影片章节"></nav>
     </div>
   </dialog>
   <dialog id="guide" class="window" aria-labelledby="guide-title">

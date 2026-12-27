@@ -1,35 +1,44 @@
-const nameV='cuihu-shell-3';
-const root=new URL('./',self.location.href);
-const files=['campus-v2.js','cover.webp','mark.svg'];
-self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('message',e=>{
- if(e.data!=='warm')return;
- e.waitUntil((async()=>{
-  const c=await caches.open(nameV);
-  await Promise.allSettled(['./',...files].map(async f=>{
-   const u=new URL(f,root);
-   if(await c.match(u))return;
-   const r=await fetch(u,{cache:'force-cache'});
-   if(r.ok&&(f!=='./'||(await r.clone().text()).includes('campus-v2.js')))await c.put(u,r)
-  }))
- })())
-});
+// The HTML is refreshed online. A verified shell and complete local chunks work offline.
+const release='435f7bf032ea', scopeURL=new URL('./',self.location.href);
+const shell='cuihu-shell-'+release,assets=["app-f7cb94c2db9d.js", "cover-f5a5ed5f655c.webp", "mark.svg"];
+const paths=new Set(assets.map(f=>new URL(f,scopeURL).pathname));
+const start=new URL('index.html',scopeURL).href;
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(shell);
+  const page=await fetch(start,{cache:'reload'});
+  if(!page.ok||!(await page.clone().text()).includes(release))throw Error('Waiting for the matching viewer');
+  await cache.put(start,page);
+  await Promise.all(assets.map(async f=>{
+    const url=new URL(f,scopeURL),r=await fetch(url,{cache:'force-cache'});
+    if(!r.ok)throw Error('incomplete viewer');
+    await cache.put(url,r);
+  }));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  await self.clients.claim();
+  const keys=await caches.keys();
+  for(const key of keys){
+    if((key.startsWith('cuihu-shell-')&&key!==shell)||key==='cuihu-parts-v2'||key==='cuihu-scenes'||
+       (key.startsWith('cuihu-v3-scene-')&&key!=='cuihu-v3-scene-5a266d58b14f0e')) await caches.delete(key);
+  }
+})()));
 self.addEventListener('fetch',e=>{
- const url=new URL(e.request.url);
- if(e.request.method!=='GET'||url.origin!==root.origin)return;
- const home=[root.pathname,root.pathname+'index.html'].includes(url.pathname);
- if(!home&&!files.some(f=>root.pathname+f===url.pathname))return;
- if(home&&url.search&&url.search!=='?v=df0d695')return;
- const key=home?root:new URL(url.pathname,url.origin);
- const cache=caches.open(nameV);
- const hit=cache.then(c=>c.match(key));
- const update=async()=>{
-  const r=await fetch(e.request);
-  if(r.ok)(await cache).put(key,r.clone()).catch(()=>{});
-  return r
- };
- const response=hit.then(r=>r||update());
- e.respondWith(response);
- if(home)e.waitUntil(hit.then(r=>r?update():null).catch(()=>{}))
+  const u=new URL(e.request.url);
+  if(e.request.method!=='GET'||u.origin!==scopeURL.origin||!u.pathname.startsWith(scopeURL.pathname))return;
+  if(e.request.mode==='navigate'&&(u.pathname===scopeURL.pathname||u.pathname===new URL(start).pathname)){
+    e.respondWith((async()=>{
+      const cache=await caches.open(shell);
+      try{
+        const response=await fetch(e.request,{cache:'no-cache',signal:AbortSignal.timeout(4500)});
+        if(response.ok)return response;
+      }catch{}
+      return await cache.match(start)||fetch(e.request)
+    })());return;
+  }
+  if(paths.has(u.pathname))e.respondWith((async()=>{
+    const cache=await caches.open(shell);
+    return await cache.match(e.request,{ignoreSearch:true})||fetch(e.request)
+  })());
 });
+
