@@ -11,3 +11,4 @@
 assets/east.js -text -diff
 assets/game.js -text -diff
 assets/gate.jpg binary
+assets/east.bin -text -diff

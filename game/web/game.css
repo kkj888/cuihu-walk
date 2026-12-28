@@ -4,6 +4,7 @@
 
 #loading{background:#152636 url(../assets/gate.jpg) center center/cover;z-index:2;pointer-events:none}
 #load{position:absolute;bottom:0;left:0;right:0;height:3px;background:#fffc;transform-origin:left;transform:scaleX(0);transition:transform .16s}
+#load-text{position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center;font-size:14px;letter-spacing:.08em;color:#fff9ea;text-shadow:0 1px 10px #0b1f31cc,0 0 2px #0b1f31aa;pointer-events:none}
 .modeLinks{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em;margin:.7em 0}
 .modeLinks button{background:#303043;padding:.63em .3em;transform:skew(-5deg);white-space:nowrap}
 .modeLinks button.active{background:var(--red)}

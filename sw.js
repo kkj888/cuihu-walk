@@ -1,5 +1,5 @@
 // The HTML is refreshed online. A verified shell and complete local chunks work offline.
-const release='94fcf45498f2', scopeURL=new URL('./',self.location.href);
+const release='28a6c0f5e31d', scopeURL=new URL('./',self.location.href);
 const shell='cuihu-shell-'+release,assets=["app-fc10a3807c9c.js", "cover-f5a5ed5f655c.webp", "mark.svg"];
 const paths=new Set(assets.map(f=>new URL(f,scopeURL).pathname));
 const start=new URL('index.html',scopeURL).href;
