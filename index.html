@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#203e41">
   <title>翠湖漫游 · 湖北职业技术学院东校区</title>
   <meta name="description" content="从玉泉路校门出发，在第一人称三维场景中走过湖北职业技术学院东校区的春夏秋冬。">
+  <script>if(location.hash==='#game')location.replace('./game/');addEventListener('hashchange',function(){if(location.hash==='#game')location.replace('./game/')});addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#open-game');if(b){e.preventDefault();location.hash='game'}});</script>
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="cover-f5a5ed5f655c.webp" as="image"><style>:root{
   color-scheme:light;
@@ -452,6 +453,7 @@ dialog::backdrop{background:#122b30a3;backdrop-filter:blur(11px)}
       <div class="enter-row">
         <button class="primary" id="enter"><i data-i="walk"></i>开始漫游</button>
         <button class="secondary glass" id="overview"><i data-i="aerial"></i>俯瞰校园</button>
+        <button class="secondary glass" id="open-game" type="button">翠湖异变</button>
       </div>
       <div id="load-line" role="status"><div><span id="meter"></span></div><label id="load-state">正在准备校园</label><button type="button" id="watch-now">先看宣传片</button></div>
     </section>

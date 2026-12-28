@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翠湖异变 · 东校区</title>
+<link rel="stylesheet" href="web/game.css">
+</head>
+<body data-pack="local">
+<canvas id="world" tabindex="0"></canvas>
+<section id="loading" aria-label="正在进入东校区"><div id="load"></div></section>
+<section id="hud" hidden>
+ <div id="info">
+  <div id="date"></div>
+  <div id="stars"></div>
+  <button id="quest"></button>
+ </div>
+ <button id="radar"><canvas id="mini" width="340" height="254"></canvas><span id="local"></span><b>M</b></button>
+ <div id="boss" hidden></div>
+ <div id="notice"></div>
+ <div id="marker" hidden></div>
+ <div id="cross"></div>
+ <div id="prompt" hidden></div>
+ <div id="health"></div><div id="chain"></div><div id="speedo"></div><div id="danger"></div>
+ <div id="skills"></div>
+ <div id="shortcuts"></div>
+ <div id="shade"></div>
+</section>
+<section id="veil" hidden><div id="paper"></div></section>
+<div id="fail" hidden></div>
+<input type="file" accept="audio/mpeg,.mp3" id="track" hidden>
+<script src="assets/east.js" defer></script>
+<script src="assets/game.js" defer></script>
+</body>
+</html>

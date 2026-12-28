@@ -1,0 +1,13 @@
+* text=auto
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.py text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.vert text eol=lf
+*.frag text eol=lf
+*.glsl text eol=lf
+assets/east.js -text -diff
+assets/game.js -text -diff
+assets/gate.jpg binary
