@@ -13,3 +13,6 @@ assets/game.js -text -diff
 assets/gate.jpg binary
 assets/east.bin -text -diff
 assets/cast.js -text -diff
+assets/stream/*.bin binary
+assets/gate.webp binary
+assets/stream/manifest.json text eol=lf
